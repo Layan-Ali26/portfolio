@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>عن مورو | MORO</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: #f4eee6;
+            color: #241712;
+            line-height: 1.8;
+        }
+
+
+        /* NAV */
+
+        nav {
+            height: 80px;
+            padding: 0 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #241712;
+        }
+
+        .logo {
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 28px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        nav ul li a:hover {
+            color: #d69b62;
+        }
+
+        .nav-btn {
+            background: #d69b62;
+            padding: 9px 18px;
+            border-radius: 4px;
+        }
+
+
+        /* HERO */
+
+        .about-hero {
+            padding: 100px 8%;
+            text-align: center;
+            background:
+                radial-gradient(
+                    circle at 50% 20%,
+                    rgba(180, 140, 110, .20),
+                    transparent 35%
+                ),
+                #f4eee6;
+        }
+
+        .about-hero small {
+            color: #b27842;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .about-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 65px;
+            margin: 10px 0 20px;
+        }
+
+        .about-hero p {
+            max-width: 650px;
+            margin: auto;
+            color: #75665d;
+            font-size: 16px;
+        }
+
+
+        /* STORY */
+
+        .story {
+            background: white;
+            padding: 100px 8%;
+        }
+
+        .story-container {
+            max-width: 1050px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+
+            gap: 70px;
+            align-items: center;
+        }
+
+        .story-image {
+            height: 430px;
+            overflow: hidden;
+        }
+
+        .story-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .story-text small {
+            color: #b27842;
+            font-weight: 700;
+        }
+
+        .story-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 43px;
+            line-height: 1.3;
+            margin: 10px 0 20px;
+        }
+
+        .story-text h2 span {
+            color: #b27842;
+        }
+
+        .story-text p {
+            color: #75665d;
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+
+
+        /* VALUES */
+
+        .values {
+            padding: 100px 8%;
+            text-align: center;
+        }
+
+        .values-title {
+            margin-bottom: 50px;
+        }
+
+        .values-title small {
+            color: #b27842;
+            font-weight: 700;
+        }
+
+        .values-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            margin-top: 8px;
+        }
+
+        .values-grid {
+            max-width: 1050px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 20px;
+        }
+
+        .value-card {
+            background: #fffaf5;
+            border: 1px solid #e5d8cc;
+            padding: 35px 25px;
+            transition: .3s;
+        }
+
+        .value-card:hover {
+            transform: translateY(-6px);
+            border-color: #d69b62;
+        }
+
+        .value-number {
+            font-family: 'Playfair Display', serif;
+            color: #b27842;
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        .value-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .value-card p {
+            color: #806f64;
+            font-size: 13px;
+        }
+
+
+        /* QUOTE */
+
+        .quote {
+            background: #241712;
+            color: white;
+            padding: 100px 8%;
+            text-align: center;
+        }
+
+        .quote h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 43px;
+            margin-bottom: 15px;
+        }
+
+        .quote p {
+            color: #cbbdb3;
+            max-width: 650px;
+            margin: auto;
+            font-size: 15px;
+        }
+
+
+        /* FOOTER */
+
+        footer {
+            background: #1b110d;
+            color: #d5c8bd;
+            text-align: center;
+            padding: 30px;
+            font-size: 13px;
+        }
+
+
+        /* MOBILE */
+
+        @media (max-width: 800px) {
+
+            nav {
+                padding: 0 5%;
+            }
+
+            nav ul {
+                gap: 10px;
+            }
+
+            nav ul li a {
+                font-size: 11px;
+            }
+
+            .about-hero h1 {
+                font-size: 48px;
+            }
+
+            .story-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .story-image {
+                height: 350px;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quote h2 {
+                font-size: 35px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- NAVBAR -->
+
+    <nav>
+
+        <div class="logo">
+            MORO
+        </div>
+
+        <ul>
+
+            <li>
+                <a href="كوفي .html">
+                    الرئيسية
+                </a>
+            </li>
+
+            <li>
+                <a href="منيو كوفي .html">
+                    القائمة
+                </a>
+            </li>
+
+            <li>
+                <a href="عن كوفي .html">
+                    عن مورو
+                </a>
+            </li>
+
+            <li>
+                <a href="تجربه كوفي.html">
+                     تجربه مورو
+                </a>
+            </li>
+
+            <li>
+                <a href="تواصل كوفي .html" class="nav-btn">
+                    تواصل معنا
+                </a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+    <!-- HERO -->
+
+    <section class="about-hero">
+
+        <small>
+            ABOUT MORO
+        </small>
+
+        <h1>
+            قصتنا
+        </h1>
+
+        <p>
+            مورو لم يبدأ كفكرة عن القهوة فقط،
+            بل كفكرة عن اللحظات التي نصنعها حولها.
+        </p>
+
+    </section>
+
+
+    <!-- STORY -->
+
+    <section class="story">
+
+        <div class="story-container">
+
+
+            <div class="story-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1000&q=80"
+                    alt="MORO Coffee"
+                >
+
+            </div>
+
+
+            <div class="story-text">
+
+                <small>
+                    كيف بدأ مورو؟
+                </small>
+
+                <h2>
+                    مكان صغير،
+                    <span>وفكرة كبيرة.</span>
+                </h2>
+
+                <p>
+                    بدأ مورو من حب بسيط للقهوة والرغبة في خلق
+                    مكان يشعر فيه الجميع بالراحة.
+                </p>
+
+                <p>
+                    مع الوقت أصبحت الفكرة أكبر؛
+                    أن يكون لكل زيارة شعور خاص،
+                    ولكل كوب تفاصيله التي تستحق الاهتمام.
+                </p>
+
+                <p>
+                    لذلك نهتم في مورو بكل شيء،
+                    من اختيار القهوة إلى طريقة تقديمها،
+                    لأننا نؤمن أن التفاصيل الصغيرة تصنع الفرق.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- VALUES -->
+
+    <section class="values">
+
+        <div class="values-title">
+
+            <small>
+                ما نؤمن به
+            </small>
+
+            <h2>
+                تفاصيل تصنع التجربة
+            </h2>
+
+        </div>
+
+
+        <div class="values-grid">
+
+
+            <div class="value-card">
+
+                <div class="value-number">
+                    01
+                </div>
+
+                <h3>
+                    الجودة
+                </h3>
+
+                <p>
+                    نهتم باختيار مكوناتنا بعناية
+                    لنقدم تجربة تستحق التكرار.
+                </p>
+
+            </div>
+
+
+            <div class="value-card">
+
+                <div class="value-number">
+                    02
+                </div>
+
+                <h3>
+                    البساطة
+                </h3>
+
+                <p>
+                    نؤمن أن الأشياء البسيطة
+                    يمكن أن تكون أجمل وأكثر راحة.
+                </p>
+
+            </div>
+
+
+            <div class="value-card">
+
+                <div class="value-number">
+                    03
+                </div>
+
+                <h3>
+                    التفاصيل
+                </h3>
+
+                <p>
+                    من أول خطوة إلى آخر رشفة،
+                    نهتم بالتفاصيل الصغيرة.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- QUOTE -->
+
+    <section class="quote">
+
+        <h2>
+            مورو أكثر من قهوة.
+        </h2>
+
+        <p>
+            هو مكان للحظات الهادئة، للقاءات الجميلة،
+            ولوقت تأخذ فيه استراحة من كل شيء.
+        </p>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        © 2026 MORO — Coffee & Roastery
+
+    </footer>
+
+
+</body>
+
+</html>

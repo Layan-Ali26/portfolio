@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>القائمة | MORO</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: #f4eee6;
+            color: #241712;
+            line-height: 1.8;
+        }
+
+        /* NAV */
+
+        nav {
+            height: 80px;
+            padding: 0 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #241712;
+        }
+
+        .logo {
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 28px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        nav ul li a:hover {
+            color: #d69b62;
+        }
+
+        .nav-btn {
+            background: #d69b62;
+            padding: 9px 18px;
+            border-radius: 4px;
+        }
+
+
+        /* HEADER */
+
+        .menu-header {
+            text-align: center;
+            padding: 90px 8% 60px;
+        }
+
+        .menu-header small {
+            color: #b27842;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .menu-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 65px;
+            margin: 10px 0 15px;
+        }
+
+        .menu-header p {
+            color: #75665d;
+            max-width: 600px;
+            margin: auto;
+            font-size: 15px;
+        }
+
+
+        /* CATEGORY NAV */
+
+        .category-nav {
+            max-width: 900px;
+            margin: 0 auto 70px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 0 20px;
+        }
+
+        .category-nav a {
+            text-decoration: none;
+            color: #241712;
+            border: 1px solid #cdb8a5;
+            padding: 9px 20px;
+            font-size: 13px;
+            transition: .3s;
+        }
+
+        .category-nav a:hover {
+            background: #241712;
+            color: white;
+        }
+
+
+        /* MENU SECTION */
+
+        .menu-section {
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 0 25px 100px;
+        }
+
+        .category {
+            margin-bottom: 80px;
+            scroll-margin-top: 30px;
+        }
+
+        .category-heading {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .category-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 35px;
+            white-space: nowrap;
+        }
+
+        .line {
+            height: 1px;
+            background: #cdb8a5;
+            width: 100%;
+        }
+
+
+        /* ITEMS */
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .menu-item {
+            background: #fffaf5;
+            border: 1px solid #e5d8cc;
+            padding: 25px;
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            transition: .3s;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-4px);
+            border-color: #d69b62;
+        }
+
+        .item-info h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .item-info p {
+            color: #806f64;
+            font-size: 13px;
+        }
+
+        .price {
+            color: #b27842;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+
+        /* SPECIAL BOX */
+
+        .special-box {
+            background: #241712;
+            color: white;
+            padding: 35px;
+            margin-bottom: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .special-box small {
+            color: #d69b62;
+        }
+
+        .special-box h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            margin: 5px 0;
+        }
+
+        .special-box p {
+            color: #cbbdb3;
+            font-size: 13px;
+        }
+
+        .special-price {
+            color: #d69b62;
+            font-size: 23px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+
+        /* FOOTER */
+
+        footer {
+            background: #241712;
+            color: #d5c8bd;
+            text-align: center;
+            padding: 30px;
+            font-size: 13px;
+        }
+
+
+        /* MOBILE */
+
+        @media (max-width: 800px) {
+
+            nav {
+                padding: 0 5%;
+            }
+
+            nav ul {
+                gap: 10px;
+            }
+
+            nav ul li a {
+                font-size: 11px;
+            }
+
+            .menu-header h1 {
+                font-size: 48px;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .special-box {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .category-heading h2 {
+                font-size: 28px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- NAVBAR -->
+
+    <nav>
+
+        <div class="logo">
+            MORO
+        </div>
+
+        <ul>
+
+            <li>
+                <a href="كوفي .html">
+                    الرئيسية
+                </a>
+            </li>
+
+            <li>
+                <a href="منيو كوفي .html">
+                    القائمة
+                </a>
+            </li>
+
+            <li>
+                <a href="عن كوفي .html">
+                    عن مورو
+                </a>
+            </li>
+
+            <li>
+                <a href="تجربه كوفي.html">
+                     تجربه مورو
+                </a>
+            </li>
+
+            <li>
+                <a href="تواصل كوفي .html" class="nav-btn">
+                    تواصل معنا
+                </a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+    <!-- HEADER -->
+
+    <section class="menu-header">
+
+        <small>
+            MORO MENU
+        </small>
+
+        <h1>
+            قائمتنا
+        </h1>
+
+        <p>
+            اختياراتنا من القهوة والمشروبات والحلويات،
+            محضّرة بعناية لتناسب كل لحظة.
+        </p>
+
+    </section>
+
+
+    <!-- CATEGORY LINKS -->
+
+    <div class="category-nav">
+
+        <a href="#hot">
+            القهوة الساخنة
+        </a>
+
+        <a href="#cold">
+            القهوة الباردة
+        </a>
+
+        <a href="#drinks">
+            المشروبات
+        </a>
+
+        <a href="#desserts">
+            الحلويات
+        </a>
+
+    </div>
+
+
+    <!-- MENU -->
+
+    <section class="menu-section">
+
+
+        <!-- SPECIAL -->
+
+        <div class="special-box">
+
+            <div>
+
+                <small>
+                    MORO SPECIAL
+                </small>
+
+                <h2>
+                    لاتيه الكراميل
+                </h2>
+
+                <p>
+                    إسبريسو غني مع حليب ناعم ولمسة كراميل.
+                </p>
+
+            </div>
+
+            <div class="special-price">
+                24 ر.س
+            </div>
+
+        </div>
+
+
+        <!-- HOT -->
+
+        <div class="category" id="hot">
+
+            <div class="category-heading">
+
+                <h2>
+                    القهوة الساخنة
+                </h2>
+
+                <div class="line"></div>
+
+            </div>
+
+
+            <div class="menu-grid">
+
+
+                <div class="menu-item">
+
+                    <div class="item-info">
+
+                        <h3>
+                            أمريكانو
+                        </h3>
+
+                        <p>
+                            إسبريسو مع الماء الساخن.
+                        </p>
+
+                    </div>
+
+                    <div class="price">
+                        16 ر.س
+                    </div>
+
+                </div>
+
+
+                <div class="menu-item">
+
+                    <div class="item-info">
+
+                        <h3>
+                            كورتادو
+                        </h3>
+
+                        <p>
+                            إسبريسو مع حليب متوازن.
+                        </p>
+
+                    </div>
+
+                    <div class="price">
+                        18 ر.س
+                    </div>
+
+                </div>
+
+
+                <div class="menu-item">
+
+                    <div class="item-info">
+
+                        <h3>
+                            فلات وايت
+                        </h3>
+
+                        <p>
+                            إسبريسو مع حليب ناعم.
+                        </p>
+
+                    </div>
+
+                    <div class="price">
+                        19 ر.س
+                    </div>
+
+                </div>
+
+
+                <div class="menu-item">
+
+                    <div class="item-info">
+
+                        <h3>
+                            إسبريسو مزدوج
+                        </h3>
+
+                        <p>
+                            جرعة مركزة بطعم غني.
+                        </p>
+
+                    </div>
+
+                    <div class="price">
+                        16 ر.س
+                    </div>
+
+                </div>
+
+
+                <div class="menu-item">
+
+                    <div class="item-info">
+
+                        <h3>
+                            V60
+                        </h3>
+
+                        <p>
+                            قهوة مقطرة بنكهة واضحة ومتوازنة.
+                        </p>
+
+                    </div>
+
+                    <div class="price">
+                        22 ر.س
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+        <!-- COLD -->
+
+        <div class="category" id="cold">
+
+            <div class="category-heading">
+
+                <h2>
+                    القهوة الباردة
+                </h2>
+
+                <div class="line"></div>
+
+            </div>
+
+
+            <div class="menu-grid">
+
+
+                <div class="menu-item">
+
+                    <div class="item-info">
+
+                        <h3>
+                            آيس لاتيه
+                        </h3>
+
+                        <p>
+                            إسبريسو وحليب بارد مع الثلج.
+                        </p>
+
+                    </div>
+
+                    <div class="price">
+                        20 ر.س
+                    </div>
+
+                </div>
+
+
+                <div class="menu-item">
+
+                    <div class="item-info">
+
+                        <h3>
+                            كولد برو
+                        </h3>
+
+                        <p>
+                            قهوة مستخلصة ببطء لنكهة ناعمة.
+                        </p>
+
+                    </div>
+
+                    <div class="price">
+                        21 ر.س
+                    </div>
+
+                </div>
+
+
+                <div class="menu-item">
+
+                    <div class="item-info">
+
+                        <h3>
+                            آيس موكا
+                        </h3>
+
+                        <p>
+                            قهوة وشوكولاتة وحليب بارد.
+                        </p>
+
+                    </div>
+
+                    <div class="price">
+                        22 ر.س
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+        <!-- DRINKS -->
+
+        <div class="category" id="drinks">
+
+            <div class="category-heading">
+
+                <h2>
+                    المشروبات
+                </h2>
+
+                <div class="line"></div>
+
+            </div>
+
+
+            <div class="menu-grid">
+
+
+                <div class="menu-item">
+
+                    <div class="item-info">
+
+                        <h3>
+                            ماتشا لاتيه
+                        </h3>
+
+                        <p>
+                            ماتشا ناعمة مع حليب بارد.
+                        </p>
+
+                    </div>
+
+                    <div class="price">
+                        21 ر.س
+                    </div>
+
+                </div>
+
+
+                <div class="menu-item">
+
+                    <div class="item-info">
+
+                        <h3>
+                            شوكولاتة ساخنة
+                        </h3>
+
+                        <p>
+                            شوكولاتة غنية وحليب دافئ.
+                        </p>
+
+                    </div>
+
+                    <div class="price">
+                        19 ر.س
+                    </div>
+
+                </div>
+
+
+                <div class="menu-item">
+
+                    <div class="item-info">
+
+                        <h3>
+                            شاي خوخ بارد
+                        </h3>
+
+                        <p>
+                            شاي منعش مع نكهة الخوخ.
+                        </p>
+
+                    </div>
+
+                    <div class="price">
+                        18 ر.س
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+        <!-- DESSERTS -->
+
+        <div class="category" id="desserts">
+
+            <div class="category-heading">
+
+                <h2>
+                    الحلويات
+                </h2>
+
+                <div class="line"></div>
+
+            </div>
+
+
+            <div class="menu-grid">
+
+
+                <div class="menu-item">
+
+                    <div class="item-info">
+
+                        <h3>
+                            تشيز كيك التوت
+                        </h3>
+
+                        <p>
+                            تشيز كيك كريمي مع صوص التوت.
+                        </p>
+
+                    </div>
+
+                    <div class="price">
+                        22 ر.س
+                    </div>
+
+                </div>
+
+
+                <div class="menu-item">
+
+                    <div class="item-info">
+
+                        <h3>
+                            كوكيز الشوكولاتة
+                        </h3>
+
+                        <p>
+                            كوكيز طازجة بقطع الشوكولاتة.
+                        </p>
+
+                    </div>
+
+                    <div class="price">
+                        14 ر.س
+                    </div>
+
+                </div>
+
+
+                <div class="menu-item">
+
+                    <div class="item-info">
+
+                        <h3>
+                            كيك التمر
+                        </h3>
+
+                        <p>
+                            كيك طري مع صوص التمر.
+                        </p>
+
+                    </div>
+
+                    <div class="price">
+                        20 ر.س
+                    </div>
+
+                </div>
+
+
+                <div class="menu-item">
+
+                    <div class="item-info">
+
+                        <h3>
+                            براوني
+                        </h3>
+
+                        <p>
+                            براوني شوكولاتة غني ودافئ.
+                        </p>
+
+                    </div>
+
+                    <div class="price">
+                        17 ر.س
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        © 2026 MORO — Coffee & Roastery
+
+    </footer>
+
+
+</body>
+
+</html>

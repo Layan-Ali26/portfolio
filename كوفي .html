@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MORO | الرئيسية</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: #f4eee6;
+            color: #241712;
+            line-height: 1.8;
+        }
+
+        /* NAV */
+
+        nav {
+            height: 80px;
+            padding: 0 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #241712;
+        }
+
+        .logo {
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 28px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        nav ul li a:hover {
+            color: #d69b62;
+        }
+
+        .nav-btn {
+            background: #d69b62;
+            padding: 9px 18px;
+            border-radius: 4px;
+        }
+
+
+        /* HERO */
+
+        .hero {
+            min-height: 620px;
+            padding: 80px 8%;
+            display: flex;
+            align-items: center;
+
+            background:
+                radial-gradient(
+                    circle at 15% 30%,
+                    rgba(180, 140, 110, .18),
+                    transparent 30%
+                ),
+                #f4eee6;
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .small-text {
+            color: #b27842;
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 72px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #b27842;
+        }
+
+        .hero p {
+            color: #75665d;
+            font-size: 18px;
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+
+        .main-btn {
+            display: inline-block;
+            background: #241712;
+            color: white;
+            text-decoration: none;
+            padding: 13px 28px;
+            border-radius: 4px;
+            transition: .3s;
+        }
+
+        .main-btn:hover {
+            background: #b27842;
+        }
+
+
+        /* STORY */
+
+        .story {
+            background: white;
+            padding: 100px 8%;
+        }
+
+        .story-container {
+            max-width: 1100px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+
+            gap: 70px;
+            align-items: center;
+        }
+
+        .story-text small {
+            color: #b27842;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .story-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 45px;
+            line-height: 1.3;
+            margin: 10px 0 20px;
+        }
+
+        .story-text h2 span {
+            color: #b27842;
+        }
+
+        .story-text > p {
+            color: #75665d;
+            font-size: 15px;
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+
+        .story-image {
+            height: 430px;
+            overflow: hidden;
+        }
+
+        .story-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+
+        /* STEPS */
+
+        .steps {
+            display: flex;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .step {
+            flex: 1;
+        }
+
+        .step-number {
+            color: #b27842;
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+
+        .step h3 {
+            font-size: 17px;
+            margin-bottom: 4px;
+        }
+
+        .step p {
+            color: #806f64;
+            font-size: 12px;
+        }
+
+        .story-btn {
+            display: inline-block;
+            color: #241712;
+            border: 1px solid #241712;
+            padding: 10px 23px;
+            text-decoration: none;
+            font-size: 13px;
+            transition: .3s;
+        }
+
+        .story-btn:hover {
+            background: #241712;
+            color: white;
+        }
+
+
+        /* SPECIAL */
+
+        .special {
+            background: #241712;
+            color: white;
+            padding: 90px 8%;
+            text-align: center;
+        }
+
+        .special small {
+            color: #d69b62;
+            font-weight: 700;
+        }
+
+        .special h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            margin: 10px 0;
+        }
+
+        .special p {
+            color: #cbbdb3;
+            max-width: 600px;
+            margin: auto;
+        }
+
+
+        /* FOOTER */
+
+        footer {
+            background: #1b110d;
+            color: #d5c8bd;
+            text-align: center;
+            padding: 30px;
+            font-size: 13px;
+        }
+
+
+        /* MOBILE */
+
+        @media (max-width: 800px) {
+
+            nav {
+                padding: 0 5%;
+            }
+
+            nav ul {
+                gap: 10px;
+            }
+
+            nav ul li a {
+                font-size: 11px;
+            }
+
+            .hero {
+                min-height: 550px;
+            }
+
+            .hero h1 {
+                font-size: 50px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .story-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .story-text h2 {
+                font-size: 38px;
+            }
+
+            .story-image {
+                height: 350px;
+            }
+
+            .steps {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            .special h2 {
+                font-size: 34px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- NAVBAR -->
+
+    <nav>
+
+        <div class="logo">
+            MORO
+        </div>
+
+        <ul>
+
+            <li>
+                <a href="كوفي .html">
+                    الرئيسية
+                </a>
+            </li>
+
+            <li>
+                <a href="منيو كوفي .html">
+                    القائمة
+                </a>
+            </li>
+
+            <li>
+                <a href="عن كوفي .html">
+                    عن مورو
+                </a>
+            </li>
+
+            <li>
+                <a href="تجربه كوفي.html">
+                     تجربه مورو
+                </a>
+            </li>
+
+            <li>
+                <a href="تواصل كوفي .html" class="nav-btn">
+                    تواصل معنا
+                </a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="small-text">
+                أهلاً بكم في MORO
+            </div>
+
+            <h1>
+                قهوة تُصنع
+                <span>للحظة.</span>
+            </h1>
+
+            <p>
+                مكان يجمع القهوة المختصة، التفاصيل الهادئة،
+                واللحظات التي تستحق أن تتوقف عندها.
+            </p>
+
+            <a href="عن كوفي .html" class="main-btn">
+                اعرف قصه مورو
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- STORY -->
+
+    <section class="story">
+
+        <div class="story-container">
+
+
+            <!-- TEXT -->
+
+            <div class="story-text">
+
+                <small>
+                    قصتنا
+                </small>
+
+                <h2>
+                    كل كوب له
+                    <span>حكايته.</span>
+                </h2>
+
+                <p>
+                    في مورو نؤمن أن القهوة ليست مجرد مشروب،
+                    بل لحظة تبدأ من اختيار الحبوب وتنتهي
+                    بتجربة تستحق أن تتذكرها.
+                </p>
+
+
+                <div class="steps">
+
+
+                    <div class="step">
+
+                        <div class="step-number">
+                            01
+                        </div>
+
+                        <h3>
+                            نختار
+                        </h3>
+
+                        <p>
+                            حبوب مختارة بعناية.
+                        </p>
+
+                    </div>
+
+
+                    <div class="step">
+
+                        <div class="step-number">
+                            02
+                        </div>
+
+                        <h3>
+                            نحضّر
+                        </h3>
+
+                        <p>
+                            نجهز كل كوب باهتمام.
+                        </p>
+
+                    </div>
+
+
+                    <div class="step">
+
+                        <div class="step-number">
+                            03
+                        </div>
+
+                        <h3>
+                            تستمتع
+                        </h3>
+
+                        <p>
+                            كوب مصنوع للحظة.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+                <a href="منيو كوفي .html" class="story-btn">
+                    اكتشف قائمتنا ←
+                </a>
+
+            </div>
+
+
+            <!-- IMAGE -->
+
+            <div class="story-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=80"
+                    alt="MORO Coffee"
+                >
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- SPECIAL -->
+
+    <section class="special">
+
+        <small>
+            MORO
+        </small>
+
+        <h2>
+            خذ لحظتك.
+        </h2>
+
+        <p>
+            قهوة جيدة، مكان هادئ، ولحظة تستحق أن تعيشها.
+        </p>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        © 2026 MORO — Coffee & Roastery
+
+    </footer>
+
+
+</body>
+
+</html>

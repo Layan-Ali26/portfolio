@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Care Clinic | عيادة كير</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f7fbff;
+            color: #183b56;
+        }
+
+        /* Navbar */
+        nav {
+            background-color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #1877a8;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #183b56;
+            font-weight: bold;
+        }
+
+        nav ul li a:hover {
+            color: #1877a8;
+        }
+
+        .nav-btn {
+            background-color: #1877a8;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 550px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 70px 8%;
+            gap: 50px;
+        }
+
+        .hero-text {
+            max-width: 550px;
+        }
+
+        .hero-text h1 {
+            font-size: 48px;
+            line-height: 1.3;
+            margin-bottom: 20px;
+        }
+
+        .hero-text h1 span {
+            color: #1877a8;
+        }
+
+        .hero-text p {
+            color: #607d8b;
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            background-color: #1877a8;
+            color: white;
+            padding: 15px 28px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .hero-btn:hover {
+            background-color: #125b80;
+        }
+
+        .hero-image {
+            width: 430px;
+            height: 430px;
+            background: linear-gradient(135deg, #dff4ff, #bde5f5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 130px;
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title h2 {
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #78909c;
+        }
+
+        /* Services */
+        .services {
+            background-color: white;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background-color: #f7fbff;
+            padding: 30px 20px;
+            border-radius: 18px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(24,119,168,0.12);
+        }
+
+        .card .icon {
+            font-size: 45px;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #78909c;
+            line-height: 1.6;
+        }
+
+        /* Doctors */
+        .doctors {
+            background-color: #f7fbff;
+        }
+
+        .doctor-card {
+            background-color: white;
+            padding: 25px;
+            border-radius: 18px;
+            text-align: center;
+        }
+
+        .doctor-photo {
+            width: 120px;
+            height: 120px;
+            background-color: #dff4ff;
+            border-radius: 50%;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+
+        .doctor-card p {
+            color: #78909c;
+            margin: 10px 0 20px;
+        }
+
+        .doctor-btn {
+            display: inline-block;
+            background-color: #1877a8;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        /* Appointment */
+        .appointment {
+            background-color: white;
+        }
+
+        .appointment-box {
+            max-width: 800px;
+            margin: auto;
+            background-color: #f7fbff;
+            padding: 40px;
+            border-radius: 20px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #d6e4ec;
+            border-radius: 10px;
+            outline: none;
+            background-color: white;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        .submit-btn {
+            width: 100%;
+            border: none;
+            background-color: #1877a8;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background-color: #125b80;
+        }
+
+        #message {
+            text-align: center;
+            margin-top: 20px;
+            color: #18804b;
+            font-weight: bold;
+        }
+
+        /* Contact */
+        .contact {
+            background-color: #183b56;
+            color: white;
+            text-align: center;
+        }
+
+        .contact p {
+            margin: 12px;
+            color: #d7e8f2;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #102d42;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+
+            .cards {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .hero-image {
+                width: 300px;
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            nav ul {
+                display: none;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-text h1 {
+                font-size: 35px;
+            }
+
+            .hero-image {
+                width: 240px;
+                height: 240px;
+                font-size: 80px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Care Clinic 🩺</div>
+
+        <ul>
+            <li><a href="#home">الرئيسية</a></li>
+            <li><a href="#services">خدماتنا</a></li>
+            <li><a href="#doctors">أطباؤنا</a></li>
+            <li><a href="#appointment">حجز موعد</a></li>
+            <li><a href="#contact">تواصل معنا</a></li>
+        </ul>
+
+        <a href="#appointment" class="nav-btn">احجز موعد</a>
+    </nav>
+
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+
+        <div class="hero-text">
+            <h1>
+                صحتك أولويتنا، <span>ورعايتك تبدأ من هنا.</span>
+            </h1>
+
+            <p>
+                نقدم لك رعاية طبية متميزة على يد فريق من الأطباء
+                المتخصصين، في بيئة مريحة وآمنة.
+            </p>
+
+            <a href="#appointment" class="hero-btn">
+                احجز موعدك الآن
+            </a>
+        </div>
+
+        <div class="hero-image">
+            🧑🏻‍⚕️
+        </div>
+
+    </section>
+
+
+    <!-- Services -->
+    <section class="services" id="services">
+
+        <div class="section-title">
+            <h2>خدماتنا الطبية</h2>
+            <p>رعاية متكاملة لصحتك وصحة عائلتك</p>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <div class="icon">🦷</div>
+                <h3>طب الأسنان</h3>
+                <p>
+                    خدمات متكاملة للعناية بالأسنان وصحة الفم.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🩺</div>
+                <h3>الطب العام</h3>
+                <p>
+                    فحوصات واستشارات طبية للحفاظ على صحتك.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">✨</div>
+                <h3>الجلدية</h3>
+                <p>
+                    تشخيص وعلاج مختلف مشاكل البشرة والجلد.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">❤️</div>
+                <h3>الفحوصات الطبية</h3>
+                <p>
+                    مجموعة من الفحوصات الطبية الأساسية.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Doctors -->
+    <section class="doctors" id="doctors">
+
+        <div class="section-title">
+            <h2>أطباؤنا</h2>
+            <p>فريق طبي متخصص لخدمتك</p>
+        </div>
+
+        <div class="cards">
+
+            <div class="doctor-card">
+                <div class="doctor-photo">👩🏻‍⚕️</div>
+                <h3>د. سارة أحمد</h3>
+                <p>أخصائية جلدية</p>
+                <a href="#appointment" class="doctor-btn">
+                    احجز موعد
+                </a>
+            </div>
+
+            <div class="doctor-card">
+                <div class="doctor-photo">👨🏻‍⚕️</div>
+                <h3>د. عمر علي</h3>
+                <p>طبيب عام</p>
+                <a href="#appointment" class="doctor-btn">
+                    احجز موعد
+                </a>
+            </div>
+
+            <div class="doctor-card">
+                <div class="doctor-photo">👩🏻‍⚕️</div>
+                <h3>د. ليان محمد</h3>
+                <p>طبيبة أسنان</p>
+                <a href="#appointment" class="doctor-btn">
+                    احجز موعد
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Appointment -->
+    <section class="appointment" id="appointment">
+
+        <div class="section-title">
+            <h2>احجز موعدك</h2>
+            <p>املأ البيانات التالية وسنتواصل معك لتأكيد الموعد</p>
+        </div>
+
+        <div class="appointment-box">
+
+            <form id="appointmentForm">
+
+                <div class="form-grid">
+
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="الاسم الكامل"
+                        required
+                    >
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        placeholder="رقم الجوال"
+                        required
+                    >
+
+                    <select id="specialty" required>
+                        <option value="">اختر التخصص</option>
+                        <option>الطب العام</option>
+                        <option>الجلدية</option>
+                        <option>طب الأسنان</option>
+                    </select>
+
+                    <select id="doctor" required>
+                        <option value="">اختر الطبيب</option>
+                        <option>د. سارة أحمد</option>
+                        <option>د. عمر علي</option>
+                        <option>د. ليان محمد</option>
+                    </select>
+
+                    <input
+                        type="date"
+                        id="date"
+                        required
+                    >
+
+                    <input
+                        type="time"
+                        id="time"
+                        required
+                    >
+
+                    <div class="full">
+                        <button type="submit" class="submit-btn">
+                            تأكيد الحجز
+                        </button>
+                    </div>
+
+                </div>
+
+            </form>
+
+            <div id="message"></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+
+        <div class="section-title">
+            <h2>تواصل معنا</h2>
+        </div>
+
+        <p>📞 050 123 4567</p>
+        <p>📧 info@careclinic.com</p>
+        <p>📍 جدة، المملكة العربية السعودية</p>
+        <p>🕐 السبت - الخميس | 9:00 صباحًا - 10:00 مساءً</p>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+        © 2026 Care Clinic — جميع الحقوق محفوظة
+    </footer>
+
+
+    <script>
+
+        const form = document.getElementById("appointmentForm");
+        const message = document.getElementById("message");
+
+        form.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const name = document.getElementById("name").value;
+
+            message.textContent =
+                "✅ تم حجز موعدك بنجاح، شكرًا لك " + name + "!";
+
+            form.reset();
+
+        });
+
+    </script>
+
+</body>
+</html>

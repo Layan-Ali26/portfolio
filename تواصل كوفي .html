@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>تواصل معنا | MORO</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: #f4eee6;
+            color: #241712;
+            line-height: 1.8;
+        }
+
+
+        /* NAV */
+
+        nav {
+            height: 80px;
+            padding: 0 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #241712;
+        }
+
+        .logo {
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 28px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        nav ul li a:hover {
+            color: #d69b62;
+        }
+
+        .nav-btn {
+            background: #d69b62;
+            padding: 9px 18px;
+            border-radius: 4px;
+        }
+
+
+        /* HEADER */
+
+        .contact-header {
+            text-align: center;
+            padding: 90px 8% 60px;
+
+            background:
+                radial-gradient(
+                    circle at 50% 20%,
+                    rgba(180, 140, 110, .20),
+                    transparent 35%
+                ),
+                #f4eee6;
+        }
+
+        .contact-header small {
+            color: #b27842;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .contact-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 65px;
+            margin: 10px 0 15px;
+        }
+
+        .contact-header p {
+            color: #75665d;
+            max-width: 600px;
+            margin: auto;
+            font-size: 15px;
+        }
+
+
+        /* CONTACT */
+
+        .contact-section {
+            background: white;
+            padding: 90px 8%;
+        }
+
+        .contact-container {
+            max-width: 1050px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: .8fr 1.2fr;
+
+            gap: 60px;
+            align-items: start;
+        }
+
+
+        /* INFO */
+
+        .contact-info small {
+            color: #b27842;
+            font-weight: 700;
+        }
+
+        .contact-info h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 40px;
+            margin: 8px 0 15px;
+        }
+
+        .contact-info > p {
+            color: #75665d;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .info-item {
+            margin-bottom: 22px;
+        }
+
+        .info-item h3 {
+            font-size: 15px;
+            margin-bottom: 3px;
+        }
+
+        .info-item p {
+            color: #806f64;
+            font-size: 13px;
+        }
+
+
+        /* FORM */
+
+        .contact-form {
+            background: #fffaf5;
+            border: 1px solid #e5d8cc;
+            padding: 35px;
+        }
+
+        .contact-form h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            border: 1px solid #d9cabe;
+            background: white;
+            padding: 12px 14px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 13px;
+            outline: none;
+            transition: .3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #b27842;
+        }
+
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            border: none;
+            background: #241712;
+            color: white;
+            padding: 13px;
+            font-family: 'Cairo', sans-serif;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .submit-btn:hover {
+            background: #b27842;
+        }
+
+
+        /* LOCATION */
+
+        .location {
+            padding: 90px 8%;
+            text-align: center;
+        }
+
+        .location small {
+            color: #b27842;
+            font-weight: 700;
+        }
+
+        .location h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            margin: 8px 0 10px;
+        }
+
+        .location > p {
+            color: #75665d;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .map-box {
+            max-width: 1050px;
+            height: 300px;
+            margin: auto;
+
+            background:
+                linear-gradient(
+                    rgba(36, 23, 18, .82),
+                    rgba(36, 23, 18, .82)
+                ),
+                url("https://images.unsplash.com/photo-1444723121867-7a241cacace9?auto=format&fit=crop&w=1400&q=80");
+
+            background-size: cover;
+            background-position: center;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .map-content {
+            color: white;
+            text-align: center;
+        }
+
+        .map-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            margin-bottom: 5px;
+        }
+
+        .map-content p {
+            color: #d5c8bd;
+            font-size: 13px;
+        }
+
+
+        /* FINAL MESSAGE */
+
+        .final-message {
+            background: #241712;
+            color: white;
+            padding: 85px 8%;
+            text-align: center;
+        }
+
+        .final-message small {
+            color: #d69b62;
+            font-weight: 700;
+        }
+
+        .final-message h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            margin: 10px 0 15px;
+        }
+
+        .final-message p {
+            color: #cbbdb3;
+            max-width: 600px;
+            margin: auto;
+            font-size: 15px;
+        }
+
+
+        /* FOOTER */
+
+        footer {
+            background: #1b110d;
+            color: #d5c8bd;
+            text-align: center;
+            padding: 30px;
+            font-size: 13px;
+        }
+
+
+        /* MOBILE */
+
+        @media (max-width: 800px) {
+
+            nav {
+                padding: 0 5%;
+            }
+
+            nav ul {
+                gap: 10px;
+            }
+
+            nav ul li a {
+                font-size: 11px;
+            }
+
+            .contact-header h1 {
+                font-size: 48px;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 45px;
+            }
+
+            .contact-form {
+                padding: 25px;
+            }
+
+            .location h2 {
+                font-size: 35px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- NAVBAR -->
+
+    <nav>
+
+        <div class="logo">
+            MORO
+        </div>
+
+        <ul>
+
+            <li>
+                <a href="كوفي .html">
+                    الرئيسية
+                </a>
+            </li>
+
+            <li>
+                <a href="منيو كوفي .html">
+                    القائمة
+                </a>
+            </li>
+
+            <li>
+                <a href="عن كوفي .html">
+                    عن مورو
+                </a>
+            </li>
+
+            <li>
+                <a href="تجربه كوفي.html">
+                    تجربة مورو
+                </a>
+            </li>
+
+            <li>
+                <a href="تواصل كوفي .html" class="nav-btn">
+                    تواصل معنا
+                </a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+    <!-- HEADER -->
+
+    <section class="contact-header">
+
+        <small>
+            CONTACT MORO
+        </small>
+
+        <h1>
+            تواصل معنا
+        </h1>
+
+        <p>
+            عندك سؤال، اقتراح، أو حاب تزورنا؟
+            يسعدنا نسمع منك.
+        </p>
+
+    </section>
+
+
+    <!-- CONTACT -->
+
+    <section class="contact-section">
+
+        <div class="contact-container">
+
+
+            <!-- INFO -->
+
+            <div class="contact-info">
+
+                <small>
+                    تواصل
+                </small>
+
+                <h2>
+                    نحن هنا لأجلك.
+                </h2>
+
+                <p>
+                    سواء كنت ترغب في الاستفسار عن القائمة
+                    أو معرفة المزيد عن مورو، تقدر تتواصل معنا.
+                </p>
+
+
+                <div class="info-item">
+
+                    <h3>
+                         البريد الإكتروني 
+                    </h3>
+
+                    <p>
+                        hello@moro.sa
+                    </p>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <h3>
+                        رقم التواصل
+                    </h3>
+
+                    <p>
+                        055 000 0000
+                    </p>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <h3>
+                        أوقات العمل
+                    </h3>
+
+                    <p>
+                        يوميًا — 7:00 صباحًا إلى 12:00 منتصف الليل
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- FORM -->
+
+            <div class="contact-form">
+
+                <h2>
+                    أرسل لنا رسالة
+                </h2>
+
+
+                <form>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            الاسم
+                        </label>
+
+                        <input
+                            type="text"
+                            placeholder="اكتب اسمك"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                             رقم الهاتف
+                        </label>
+
+                        <input
+                            type="email"
+                            placeholder="0500000000"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            رسالتك
+                        </label>
+
+                        <textarea
+                            placeholder="اكتب رسالتك هنا..."
+                        ></textarea>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="submit-btn"
+                    >
+                        إرسال الرسالة
+                    </button>
+
+
+                </form>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- LOCATION -->
+
+    <section class="location">
+
+        <small>
+            FIND MORO
+        </small>
+
+        <h2>
+            موقعنا
+        </h2>
+
+        <p>
+            ننتظرك في MORO لقهوة تستحق اللحظة.
+        </p>
+
+
+        <div class="map-box">
+
+            <div class="map-content">
+
+                <h3>
+                    MORO
+                </h3>
+
+                <p>
+                    جدة، المملكة العربية السعودية
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FINAL MESSAGE -->
+
+    <section class="final-message">
+
+        <small>
+            MORO
+        </small>
+
+        <h2>
+            نراك قريبًا.
+        </h2>
+
+        <p>
+            قهوتك المفضلة ولحظتك القادمة
+            بانتظارك في مورو.
+        </p>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        © 2026 MORO — Coffee & Roastery
+
+    </footer>
+
+
+</body>
+
+</html>

@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>مِذاق | عن المطعم</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: #f8f3ed;
+            color: #2b211c;
+            line-height: 1.8;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* NAVBAR */
+
+        nav {
+            height: 85px;
+            background: #211914;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            color: #d98b54;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #d98b54;
+        }
+
+        .booking-btn {
+            background: #c96f3d;
+            padding: 11px 22px;
+            border-radius: 30px;
+        }
+
+        .booking-btn:hover {
+            color: white !important;
+            background: #a9572e;
+        }
+
+        /* HEADER */
+
+        .page-header {
+            min-height: 420px;
+            background:
+                linear-gradient(rgba(33,25,20,0.70), rgba(33,25,20,0.70)),
+                url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=85")
+                center/cover;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .page-header span {
+            color: #e19a68;
+            letter-spacing: 2px;
+            font-size: 15px;
+        }
+
+        .page-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 62px;
+            margin: 10px 0;
+        }
+
+        .page-header p {
+            color: #eee;
+            font-size: 17px;
+        }
+
+        /* STORY */
+
+        .story {
+            padding: 100px 8%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 75px;
+            align-items: center;
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .story-image {
+            height: 560px;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .story-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .story-text span {
+            color: #c96f3d;
+            font-weight: 600;
+        }
+
+        .story-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 46px;
+            line-height: 1.3;
+            margin: 10px 0 25px;
+        }
+
+        .story-text p {
+            color: #756a62;
+            font-size: 16px;
+            margin-bottom: 18px;
+        }
+
+        .story-signature {
+            margin-top: 30px;
+            font-family: 'Playfair Display', serif;
+            color: #c96f3d;
+            font-size: 24px;
+        }
+
+        /* PHILOSOPHY */
+
+        .philosophy {
+            background: #2b211c;
+            color: white;
+            padding: 90px 8%;
+            text-align: center;
+        }
+
+        .philosophy span {
+            color: #d98b54;
+        }
+
+        .philosophy h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 43px;
+            margin: 8px 0 50px;
+        }
+
+        .values {
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .value {
+            border: 1px solid #51433b;
+            padding: 38px 25px;
+            border-radius: 15px;
+            transition: 0.3s;
+        }
+
+        .value:hover {
+            transform: translateY(-7px);
+            border-color: #d98b54;
+        }
+
+        .value-number {
+            font-family: 'Playfair Display', serif;
+            color: #d98b54;
+            font-size: 28px;
+        }
+
+        .value h3 {
+            margin: 10px 0;
+            font-size: 20px;
+        }
+
+        .value p {
+            color: #bdb1a9;
+            font-size: 14px;
+        }
+
+        /* NUMBERS */
+
+        .numbers {
+            padding: 80px 8%;
+            text-align: center;
+        }
+
+        .numbers h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            margin-bottom: 45px;
+        }
+
+        .numbers-grid {
+            max-width: 900px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .number-box {
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            border: 1px solid #eadfd5;
+        }
+
+        .number-box strong {
+            display: block;
+            color: #c96f3d;
+            font-family: 'Playfair Display', serif;
+            font-size: 40px;
+        }
+
+        .number-box span {
+            color: #756a62;
+            font-size: 14px;
+        }
+
+        /* CTA */
+
+        .cta {
+            margin: 0 8% 90px;
+            min-height: 300px;
+            border-radius: 20px;
+            background:
+                linear-gradient(rgba(33,25,20,0.75), rgba(33,25,20,0.75)),
+                url("https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=1400&q=85")
+                center/cover;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .cta h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+
+        .cta p {
+            color: #ddd;
+            margin-bottom: 25px;
+        }
+
+        .cta a {
+            display: inline-block;
+            background: #c96f3d;
+            padding: 12px 28px;
+            border-radius: 30px;
+        }
+
+        .cta a:hover {
+            background: #a9572e;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #211914;
+            color: white;
+            padding: 55px 8% 25px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 50px;
+            padding-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            color: #d98b54;
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .footer-content p {
+            color: #bdb2aa;
+            font-size: 14px;
+            max-width: 330px;
+        }
+
+        .footer-content h3 {
+            margin-bottom: 15px;
+            font-size: 17px;
+        }
+
+        .footer-content a {
+            display: block;
+            color: #bdb2aa;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .footer-content a:hover {
+            color: #d98b54;
+        }
+
+        .copyright {
+            border-top: 1px solid #493b34;
+            padding-top: 20px;
+            text-align: center;
+            color: #8f837b;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 850px) {
+
+            nav {
+                padding: 18px 5%;
+                height: auto;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                gap: 13px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .story {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .story-image {
+                height: 420px;
+            }
+
+            .values {
+                grid-template-columns: 1fr;
+            }
+
+            .numbers-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .page-header {
+                min-height: 350px;
+            }
+
+            .page-header h1 {
+                font-size: 42px;
+            }
+
+            .story-text h2 {
+                font-size: 35px;
+            }
+
+            .story {
+                padding: 70px 6%;
+            }
+
+            .philosophy {
+                padding: 70px 6%;
+            }
+
+            .cta {
+                margin: 0 6% 70px;
+            }
+
+            .cta h2 {
+                font-size: 30px;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- NAVBAR -->
+
+    <nav>
+
+        <div class="logo">
+            مِذاق
+        </div>
+
+        <ul class="nav-links">
+
+            <li>
+                <a href="مطعم.html">الرئيسية</a>
+            </li>
+
+            <li>
+                <a href="مطعم منيو2.html">القائمة</a>
+            </li>
+
+            <li>
+                <a href="عن المطعم.html">عن المطعم</a>
+            </li>
+
+            <li>
+                <a href="معرض المطعم.html">المعرض</a>
+            </li>
+
+            <li>
+                <a href="تواصل مطعم.html">تواصل معنا</a>
+            </li>
+
+            <li>
+                <a href="حجز مطعم.html" class="booking-btn">
+                    احجز طاولتك
+                </a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+    <!-- HEADER -->
+
+    <header class="page-header">
+
+        <div>
+
+            <span>OUR STORY</span>
+
+            <h1>عن مِذاق</h1>
+
+            <p>
+                أكثر من مطعم... تجربة تُصنع بكل تفاصيلها.
+            </p>
+
+        </div>
+
+    </header>
+
+
+    <!-- STORY -->
+
+    <section class="story">
+
+        <div class="story-image">
+
+            <img
+                src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1000&q=85"
+                alt="مطعم مِذاق">
+
+        </div>
+
+
+        <div class="story-text">
+
+            <span>حكايتنا</span>
+
+            <h2>
+                بدأنا بفكرة بسيطة:
+                أن يكون للطعام معنى.
+            </h2>
+
+            <p>
+                في مِذاق، نؤمن أن الوجبة الجميلة لا تبدأ من الطبق فقط،
+                بل من اللحظة التي تجلس فيها، ومن التفاصيل التي تحيط بك.
+            </p>
+
+            <p>
+                لذلك جمعنا بين وصفات مستوحاة من النكهات المحبوبة،
+                ومكونات مختارة بعناية، وأجواء صُممت لتمنحك وقتًا
+                تستمتع به مع من تحب.
+            </p>
+
+            <p>
+                هدفنا ليس أن نقدم لك وجبة وتنتهي،
+                بل أن نصنع تجربة تتذكرها وتعود إليها.
+            </p>
+
+            <div class="story-signature">
+                — فريق مِذاق
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PHILOSOPHY -->
+
+    <section class="philosophy">
+
+        <span>فلسفتنا</span>
+
+        <h2>
+            ما الذي يجعل مِذاق مختلفًا؟
+        </h2>
+
+
+        <div class="values">
+
+            <div class="value">
+
+                <div class="value-number">
+                    01
+                </div>
+
+                <h3>
+                    الجودة
+                </h3>
+
+                <p>
+                    نختار مكوناتنا بعناية ونحرص على تقديم
+                    كل طبق بالمستوى الذي نرضاه لأنفسنا.
+                </p>
+
+            </div>
+
+
+            <div class="value">
+
+                <div class="value-number">
+                    02
+                </div>
+
+                <h3>
+                    التفاصيل
+                </h3>
+
+                <p>
+                    من طريقة تقديم الطبق إلى أجواء المكان،
+                    نؤمن أن التفاصيل الصغيرة تصنع الفرق.
+                </p>
+
+            </div>
+
+
+            <div class="value">
+
+                <div class="value-number">
+                    03
+                </div>
+
+                <h3>
+                    التجربة
+                </h3>
+
+                <p>
+                    نريد لكل زيارة أن تكون لحظة جميلة
+                    تستحق أن تتكرر.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- NUMBERS -->
+
+    <section class="numbers">
+
+        <h2>
+            مِذاق في أرقام
+        </h2>
+
+        <div class="numbers-grid">
+
+            <div class="number-box">
+
+                <strong>2021</strong>
+
+                <span>
+                    بداية الحكاية
+                </span>
+
+            </div>
+
+
+            <div class="number-box">
+
+                <strong>25+</strong>
+
+                <span>
+                    طبقًا في القائمة
+                </span>
+
+            </div>
+
+
+            <div class="number-box">
+
+                <strong>∞</strong>
+
+                <span>
+                    لحظات تستحق التذكر
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CTA -->
+
+    <section class="cta">
+
+        <div>
+
+            <h2>
+                جاهز تعيش التجربة؟
+            </h2>
+
+            <p>
+                احجز طاولتك واستمتع بتفاصيل مِذاق.
+            </p>
+
+            <a href="حجز مطعم.html">
+                احجز طاولتك
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-content">
+
+            <div>
+
+                <div class="footer-logo">
+                    مِذاق
+                </div>
+
+                <p>
+                    تجربة تجمع بين النكهة، التفاصيل،
+                    واللحظات التي تستحق أن تُعاش.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <h3>روابط سريعة</h3>
+
+                <a href="مطعم.html">الرئيسية</a>
+                <a href="مطعم منيو2.html">القائمة</a>
+                <a href="عن المطعم.html">عن المطعم</a>
+                <a href="معرض المطعم.html">المعرض</a>
+
+            </div>
+
+
+            <div>
+
+                <h3>تواصل معنا</h3>
+
+                <a href="تواصل مطعم.html">تواصل معنا</a>
+                <a href="حجز مطعم.html">احجز طاولتك</a>
+                <a href="موقع المطعم.html">موقع المطعم</a>
+
+            </div>
+
+        </div>
+
+
+        <div class="copyright">
+
+            © 2026 مِذاق — جميع الحقوق محفوظة
+
+        </div>
+
+    </footer>
+
+
+</body>
+</html>

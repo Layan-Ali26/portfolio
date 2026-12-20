@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>احجز طاولتك | مِذاق</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: #f8f3ed;
+            color: #211914;
+            line-height: 1.8;
+        }
+
+        /* Navbar */
+        nav {
+            height: 85px;
+            background: #211914;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8%;
+        }
+
+        .logo {
+            color: #f8f3ed;
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            font-weight: 600;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 28px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #f8f3ed;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #d98b54;
+        }
+
+        .booking-btn {
+            background: #c96f3d;
+            padding: 10px 20px;
+            border-radius: 5px;
+        }
+
+        .booking-btn:hover {
+            color: white !important;
+            background: #a9572d;
+        }
+
+        /* Header */
+        .page-header {
+            text-align: center;
+            padding: 90px 20px 70px;
+            background: #2b211c;
+            color: #f8f3ed;
+        }
+
+        .page-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 55px;
+            margin-bottom: 12px;
+        }
+
+        .page-header p {
+            color: #d8c9bc;
+            font-size: 17px;
+        }
+
+        /* Booking Section */
+        .booking-section {
+            padding: 80px 8%;
+        }
+
+        .booking-container {
+            max-width: 1000px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        /* Info */
+        .booking-info h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 40px;
+            margin-bottom: 18px;
+        }
+
+        .booking-info p {
+            color: #75685f;
+            margin-bottom: 30px;
+        }
+
+        .booking-info ul {
+            list-style: none;
+        }
+
+        .booking-info li {
+            margin-bottom: 15px;
+            color: #5f554e;
+        }
+
+        .booking-info li span {
+            color: #c96f3d;
+            margin-left: 8px;
+        }
+
+        /* Form */
+        .booking-form {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 15px 40px rgba(33, 25, 20, 0.08);
+        }
+
+        .booking-form h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            margin-bottom: 25px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #ddd2c8;
+            border-radius: 5px;
+            background: #fcfaf8;
+            font-family: 'Cairo', sans-serif;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #c96f3d;
+        }
+
+        .form-group textarea {
+            height: 100px;
+            resize: none;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            background: #c96f3d;
+            color: white;
+            font-family: 'Cairo', sans-serif;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #a9572d;
+        }
+
+        /* Note */
+        .booking-note {
+            max-width: 1000px;
+            margin: 0 auto 80px;
+            padding: 30px;
+            background: #211914;
+            color: #f8f3ed;
+            text-align: center;
+            border-radius: 8px;
+        }
+
+        .booking-note h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .booking-note p {
+            color: #d8c9bc;
+            font-size: 14px;
+        }
+
+        /* Footer */
+        footer {
+            background: #211914;
+            color: #f8f3ed;
+            padding: 45px 8% 25px;
+            text-align: center;
+        }
+
+        footer .logo {
+            margin-bottom: 15px;
+        }
+
+        footer p {
+            color: #bdb0a7;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        footer .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        footer a {
+            color: #d8c9bc;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        footer a:hover {
+            color: #d98b54;
+        }
+
+        .copyright {
+            border-top: 1px solid #3b3029;
+            padding-top: 20px;
+            color: #8f8279;
+            font-size: 13px;
+        }
+
+        /* Responsive */
+        @media (max-width: 800px) {
+
+            nav {
+                padding: 0 5%;
+            }
+
+            nav ul {
+                gap: 12px;
+            }
+
+            nav ul li a {
+                font-size: 12px;
+            }
+
+            .booking-container {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .page-header h1 {
+                font-size: 42px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav>
+
+        <div class="logo">مِذاق</div>
+
+        <ul>
+            <li><a href="مطعم.html">الرئيسية</a></li>
+            <li><a href="مطعم منيو2.html">القائمة</a></li>
+            <li><a href="عن المطعم.html">عن المطعم</a></li>
+            <li><a href="معرض المطعم.html">المعرض</a></li>
+            <li><a href="تواصل مطعم.html">تواصل معنا</a></li>
+            <li><a href="حجز مطعم.html" class="booking-btn">احجز طاولتك</a></li>
+        </ul>
+
+    </nav>
+
+
+    <!-- Header -->
+    <section class="page-header">
+
+        <h1>احجز طاولتك</h1>
+
+        <p>
+            خطوتك الأولى نحو تجربة لا تُنسى
+        </p>
+
+    </section>
+
+
+    <!-- Booking -->
+    <section class="booking-section">
+
+        <div class="booking-container">
+
+            <!-- Info -->
+            <div class="booking-info">
+
+                <h2>طاولتك تنتظرك.</h2>
+
+                <p>
+                    اختر الوقت المناسب لك ودع الباقي علينا.
+                    نحرص على أن تكون زيارتك إلى مِذاق تجربة تستحق التكرار.
+                </p>
+
+                <ul>
+
+                    <li>
+                        <span>✓</span>
+                        أجواء هادئة ومريحة
+                    </li>
+
+                    <li>
+                        <span>✓</span>
+                        قائمة متنوعة تناسب مختلف الأذواق
+                    </li>
+
+                    <li>
+                        <span>✓</span>
+                        خدمة مميزة
+                    </li>
+
+                    <li>
+                        <span>✓</span>
+                        تجربة مصممة بعناية
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- Form -->
+            <div class="booking-form">
+
+                <h2>بيانات الحجز</h2>
+
+                <form>
+
+                    <div class="form-group">
+
+                        <label>الاسم</label>
+
+                        <input
+                            type="text"
+                            placeholder="اكتب اسمك"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label>عدد الأشخاص</label>
+
+                            <select required>
+
+                                <option value="">اختر العدد</option>
+                                <option>شخص واحد</option>
+                                <option>شخصان</option>
+                                <option>3 أشخاص</option>
+                                <option>4 أشخاص</option>
+                                <option>5 أشخاص</option>
+                                <option>6 أشخاص</option>
+                                <option>أكثر من 6</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>التاريخ</label>
+
+                            <input
+                                type="date"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label>وقت الحجز</label>
+
+                            <input
+                                type="time"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>رقم الجوال</label>
+
+                            <input
+                                type="tel"
+                                placeholder="05XXXXXXXX"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>ملاحظات إضافية</label>
+
+                        <textarea
+                            placeholder="أي طلبات أو ملاحظات؟"
+                        ></textarea>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="submit-btn"
+                    >
+                        تأكيد الحجز
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Note -->
+    <div class="booking-note">
+
+        <h3>نتطلع لاستقبالك في مِذاق</h3>
+
+        <p>
+            يرجى الوصول قبل موعد الحجز بـ 10 دقائق.
+        </p>
+
+    </div>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <div class="logo">مِذاق</div>
+
+        <p>نكهة تستحق التجربة.</p>
+
+        <div class="footer-links">
+
+            <a href="مطعم.html">الرئيسية</a>
+
+            <a href="مطعم منيو2.html">القائمة</a>
+
+            <a href="عن المطعم.html">عن المطعم</a>
+
+            <a href="معرض المطعم.html">المعرض</a>
+
+            <a href="حجز مطعم.html">الحجز</a>
+
+            <a href="تواصل مطعم.html">تواصل معنا</a>
+
+             <a href="موقع المطعم.html">
+                    موقع المطعم
+                </a>
+
+
+        </div>
+
+        <div class="copyright">
+            © 2026 مِذاق — جميع الحقوق محفوظة
+        </div>
+
+    </footer>
+
+</body>
+</html>

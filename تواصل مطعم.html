@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>تواصل معنا | مِذاق</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: #f8f3ed;
+            color: #211914;
+            line-height: 1.8;
+        }
+
+        /* Navbar */
+        nav {
+            height: 85px;
+            background: #211914;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8%;
+        }
+
+        .logo {
+            color: #f8f3ed;
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            font-weight: 600;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 28px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #f8f3ed;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #d98b54;
+        }
+
+        .booking-btn {
+            background: #c96f3d;
+            padding: 10px 20px;
+            border-radius: 5px;
+        }
+
+        .booking-btn:hover {
+            color: white !important;
+            background: #a9572d;
+        }
+
+        /* Header */
+        .page-header {
+            text-align: center;
+            padding: 90px 20px 70px;
+            background: #2b211c;
+            color: #f8f3ed;
+        }
+
+        .page-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 55px;
+            margin-bottom: 12px;
+        }
+
+        .page-header p {
+            color: #d8c9bc;
+            font-size: 17px;
+        }
+
+        /* Contact */
+        .contact-section {
+            padding: 80px 8%;
+        }
+
+        .contact-container {
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .contact-info h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            margin-bottom: 20px;
+        }
+
+        .contact-info > p {
+            color: #75685f;
+            margin-bottom: 35px;
+        }
+
+        .info-box {
+            margin-bottom: 25px;
+        }
+
+        .info-box h3 {
+            font-size: 17px;
+            margin-bottom: 5px;
+            color: #c96f3d;
+        }
+
+        .info-box p {
+            color: #5f554e;
+        }
+
+        /* Form */
+        .contact-form {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 15px 40px rgba(33, 25, 20, 0.08);
+        }
+
+        .contact-form h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #ddd2c8;
+            border-radius: 5px;
+            background: #fcfaf8;
+            font-family: 'Cairo', sans-serif;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #c96f3d;
+        }
+
+        .form-group textarea {
+            height: 130px;
+            resize: none;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            background: #c96f3d;
+            color: white;
+            font-family: 'Cairo', sans-serif;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #a9572d;
+        }
+
+        /* Map */
+        .location {
+            padding: 20px 8% 80px;
+        }
+
+        .location-box {
+            max-width: 1100px;
+            margin: auto;
+            background: #211914;
+            color: #f8f3ed;
+            padding: 45px;
+            text-align: center;
+            border-radius: 8px;
+        }
+
+        .location-box h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .location-box p {
+            color: #d8c9bc;
+        }
+
+        /* Footer */
+        footer {
+            background: #211914;
+            color: #f8f3ed;
+            padding: 45px 8% 25px;
+            text-align: center;
+        }
+
+        footer .logo {
+            margin-bottom: 15px;
+        }
+
+        footer p {
+            color: #bdb0a7;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        footer .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        footer a {
+            color: #d8c9bc;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        footer a:hover {
+            color: #d98b54;
+        }
+
+        .copyright {
+            border-top: 1px solid #3b3029;
+            padding-top: 20px;
+            color: #8f8279;
+            font-size: 13px;
+        }
+
+        /* Responsive */
+        @media (max-width: 800px) {
+            nav {
+                padding: 0 5%;
+            }
+
+            nav ul {
+                gap: 12px;
+            }
+
+            nav ul li a {
+                font-size: 12px;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .page-header h1 {
+                font-size: 42px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="logo">مِذاق</div>
+
+        <ul>
+            <li><a href="مطعم.html">الرئيسية</a></li>
+            <li><a href="مطعم منيو2.html">القائمة</a></li>
+            <li><a href="عن المطعم.html">عن المطعم</a></li>
+            <li><a href="معرض المطعم.html">المعرض</a></li>
+            <li><a href="تواصل مطعم.html">تواصل معنا</a></li>
+            <li><a href="حجز مطعم.html" class="booking-btn">احجز طاولتك</a></li>
+        </ul>
+    </nav>
+
+
+    <!-- Header -->
+    <section class="page-header">
+        <h1>تواصل معنا</h1>
+        <p>يسعدنا أن نسمع منك</p>
+    </section>
+
+
+    <!-- Contact -->
+    <section class="contact-section">
+
+        <div class="contact-container">
+
+            <div class="contact-info">
+
+                <h2>نحن هنا من أجلك.</h2>
+
+                <p>
+                    لديك سؤال أو استفسار؟
+                    تواصل معنا وسنكون سعداء بمساعدتك.
+                </p>
+
+                <div class="info-box">
+                    <h3>📍 العنوان</h3>
+                    <p>جدة، المملكة العربية السعودية</p>
+                </div>
+
+                <div class="info-box">
+                    <h3>📞 الهاتف</h3>
+                    <p>+966 50 000 0000</p>
+                </div>
+
+                <div class="info-box">
+                    <h3>✉️ البريد الإلكتروني</h3>
+                    <p>hello@methaak.com</p>
+                </div>
+
+                <div class="info-box">
+                    <h3>🕐 أوقات العمل</h3>
+                    <p>يوميًا من 12:00 ظهرًا حتى 12:00 منتصف الليل</p>
+                </div>
+
+            </div>
+
+
+            <!-- Form -->
+            <div class="contact-form">
+
+                <h2>أرسل لنا رسالة</h2>
+
+                <form>
+
+                    <div class="form-group">
+                        <label>الاسم</label>
+                        <input type="text" placeholder="اكتب اسمك">
+                    </div>
+
+                    <div class="form-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" placeholder="example@email.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label>الموضوع</label>
+                        <input type="text" placeholder="موضوع الرسالة">
+                    </div>
+
+                    <div class="form-group">
+                        <label>رسالتك</label>
+                        <textarea placeholder="اكتب رسالتك هنا..."></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        إرسال الرسالة
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Location -->
+    <section class="location">
+
+        <div class="location-box">
+
+            <h2>زورونا في مِذاق</h2>
+
+            <p>
+                ننتظركم لتعيشوا تجربة مختلفة تجمع بين النكهة والأجواء.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <div class="logo">مِذاق</div>
+
+        <p>نكهة تستحق التجربة.</p>
+
+        <div class="footer-links">
+            <a href="مطعم.html">الرئيسية</a>
+            <a href="مطعم منيو2.html">القائمة</a>
+            <a href="عن المطعم.html">عن المطعم</a>
+            <a href="معرض المطعم.html">المعرض</a>
+            <a href="حجز مطعم.html">الحجز</a>
+            <a href="تواصل مطعم.html">تواصل معنا</a>
+
+             <a href="موقع المطعم.html">
+                    موقع المطعم
+                </a>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 مِذاق — جميع الحقوق محفوظة
+        </div>
+
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>مِذاق | مطعم</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Cairo", sans-serif;
+      background: #f4eee5;
+      color: #241a15;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* NAVBAR */
+
+    header {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      z-index: 10;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      padding: 25px 7%;
+      color: white;
+    }
+
+    .logo {
+      font-family: "Playfair Display", serif;
+      font-size: 32px;
+      font-weight: 600;
+    }
+
+    nav {
+      display: flex;
+      gap: 30px;
+      font-size: 14px;
+    }
+
+    nav a {
+      transition: .3s;
+    }
+
+    nav a:hover {
+      color: #d98b4a;
+    }
+
+    .booking-btn {
+      border: 1px solid #d98b4a;
+      padding: 10px 22px;
+      transition: .3s;
+    }
+
+    .booking-btn:hover {
+      background: #d98b4a;
+      color: #241a15;
+    }
+
+
+    /* HERO */
+
+    .hero {
+      min-height: 100vh;
+
+      display: flex;
+      align-items: center;
+
+      padding: 120px 8%;
+
+      color: white;
+
+      background:
+        linear-gradient(
+          rgba(20, 14, 10, .58),
+          rgba(20, 14, 10, .75)
+        ),
+        url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1800&q=85")
+        center/cover;
+    }
+
+    .hero-content {
+      max-width: 700px;
+    }
+
+    .small-title {
+      color: #d98b4a;
+      font-size: 14px;
+      margin-bottom: 15px;
+      letter-spacing: 2px;
+    }
+
+    .hero h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(60px, 9vw, 120px);
+      line-height: 1;
+      font-weight: 600;
+      margin-bottom: 25px;
+    }
+
+    .hero p {
+      max-width: 550px;
+      color: #eee;
+      font-size: 17px;
+      line-height: 2;
+      margin-bottom: 35px;
+    }
+
+    .hero-btn {
+      display: inline-block;
+
+      background: #d98b4a;
+      color: #241a15;
+
+      padding: 13px 32px;
+
+      font-size: 14px;
+      font-weight: 600;
+
+      transition: .3s;
+    }
+
+    .hero-btn:hover {
+      background: #f0b078;
+    }
+
+
+    /* INTRO */
+
+    .intro {
+      padding: 100px 10%;
+      text-align: center;
+    }
+
+    .section-label {
+      color: #b56d34;
+      font-size: 13px;
+      letter-spacing: 2px;
+    }
+
+    .intro h2 {
+      font-family: "Playfair Display", serif;
+      font-size: 52px;
+      font-weight: 600;
+
+      margin: 15px auto 20px;
+    }
+
+    .intro p {
+      max-width: 700px;
+      margin: auto;
+
+      color: #71665d;
+      line-height: 2;
+    }
+
+
+    /* FEATURE */
+
+    .feature {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+
+      min-height: 550px;
+    }
+
+    .feature-image {
+      background:
+        url("https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=85")
+        center/cover;
+    }
+
+    .feature-content {
+      background: #2b201a;
+      color: white;
+
+      padding: 80px 10%;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .feature-content h2 {
+      font-family: "Playfair Display", serif;
+      font-size: 55px;
+      line-height: 1.2;
+
+      margin: 15px 0 25px;
+    }
+
+    .feature-content p {
+      color: #d4cbc3;
+      line-height: 2;
+      margin-bottom: 30px;
+    }
+
+    .text-link {
+      color: #d98b4a;
+      font-weight: 600;
+    }
+
+
+    /* DISHES */
+
+    .dishes {
+      padding: 100px 8%;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+
+      margin-bottom: 50px;
+    }
+
+    .section-heading h2 {
+      font-family: "Playfair Display", serif;
+      font-size: 55px;
+    }
+
+    .section-heading p {
+      color: #71665d;
+      max-width: 350px;
+    }
+
+    .dish-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .dish {
+      background: #fffaf4;
+      padding-bottom: 25px;
+
+      transition: .3s;
+    }
+
+    .dish:hover {
+      transform: translateY(-8px);
+    }
+
+    .dish img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+    }
+
+    .dish-info {
+      padding: 20px 22px;
+    }
+
+    .dish-info h3 {
+      font-size: 20px;
+      margin-bottom: 5px;
+    }
+
+    .dish-info p {
+      color: #82766d;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .price {
+      color: #b56d34;
+      font-weight: 700;
+    }
+
+
+    /* RESERVATION */
+
+    .reservation {
+      background: #d98b4a;
+      padding: 80px 8%;
+
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      gap: 40px;
+    }
+
+    .reservation h2 {
+      font-family: "Playfair Display", serif;
+      font-size: 48px;
+      color: #241a15;
+    }
+
+    .reservation p {
+      color: #49362a;
+      margin-top: 8px;
+    }
+
+    .reservation a {
+      background: #241a15;
+      color: white;
+
+      padding: 14px 30px;
+
+      transition: .3s;
+    }
+
+    .reservation a:hover {
+      background: #fff;
+      color: #241a15;
+    }
+
+
+    /* FOOTER */
+
+    footer {
+      background: #17110e;
+      color: white;
+      padding: 60px 8% 25px;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 40px;
+
+      padding-bottom: 45px;
+    }
+
+    .footer-logo {
+      font-family: "Playfair Display", serif;
+      font-size: 38px;
+      margin-bottom: 10px;
+    }
+
+    footer p {
+      color: #9d938c;
+      font-size: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 25px;
+      color: #bbb;
+      font-size: 14px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #332923;
+
+      padding-top: 20px;
+
+      display: flex;
+      justify-content: space-between;
+
+      color: #716860;
+      font-size: 12px;
+    }
+
+
+    /* RESPONSIVE */
+
+    @media (max-width: 800px) {
+
+      header {
+        padding: 20px 5%;
+      }
+
+      nav {
+        display: none;
+      }
+
+      .hero {
+        padding: 100px 7%;
+      }
+
+      .hero h1 {
+        font-size: 65px;
+      }
+
+      .intro h2 {
+        font-size: 42px;
+      }
+
+      .feature {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-image {
+        min-height: 400px;
+      }
+
+      .dish-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-heading {
+        display: block;
+      }
+
+      .section-heading h2 {
+        margin-bottom: 15px;
+      }
+
+      .reservation {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .footer-top {
+        flex-direction: column;
+      }
+
+      .footer-links {
+        flex-wrap: wrap;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+
+  </style>
+</head>
+
+
+<body>
+
+
+  <!-- HEADER -->
+
+  <header>
+
+    <div class="logo">
+      مِذاق
+    </div>
+
+    <nav>
+      <a href="مطعم.html">الرئيسية</a>
+      <a href="مطعم منيو2.html">القائمة</a>
+      <a href="عن المطعم.html">عن المطعم</a>
+      <a href="معرض المطعم.html">المعرض</a>
+      <a href="تواصل مطعم.html">تواصل معنا</a>
+    </nav>
+
+    <a href="حجز مطعم.html" class="booking-btn">
+      احجز طاولة
+    </a>
+
+  </header>
+
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <div class="small-title">
+        أهلاً بكم في مِذاق
+      </div>
+
+      <h1>
+        نكهة<br>
+        تستحق التجربة.
+      </h1>
+
+      <p>
+        في مِذاق، نجمع بين المكونات المختارة،
+        النكهات الغنية والأجواء الدافئة لنقدم
+        لك تجربة تستحق أن تعيشها.
+      </p>
+
+      <a href="مطعم منيو2.html" class="hero-btn">
+        استكشف القائمة
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- INTRO -->
+
+  <section class="intro">
+
+    <div class="section-label">
+      قصتنا
+    </div>
+
+    <h2>
+      الطعام أكثر من مجرد طبق.
+    </h2>
+
+    <p>
+      نؤمن أن الوجبة الجميلة تبدأ من التفاصيل؛
+      من اختيار المكونات وحتى اللحظة التي يصل
+      فيها الطبق إلى طاولتك.
+    </p>
+
+  </section>
+
+
+  <!-- FEATURE -->
+
+  <section class="feature">
+
+    <div class="feature-image"></div>
+
+    <div class="feature-content">
+
+      <div class="section-label">
+        تجربة مِذاق
+      </div>
+
+      <h2>
+        تفاصيل صغيرة،<br>
+        نكهة كبيرة.
+      </h2>
+
+      <p>
+        أطباق مستوحاة من النكهات التي نحبها،
+        بلمسة عصرية تجعل كل زيارة مختلفة.
+      </p>
+
+      <a href="عن المطعم.html" class="text-link">
+        اكتشف قصتنا ←
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- DISHES -->
+
+  <section class="dishes">
+
+    <div class="section-heading">
+
+      <div>
+        <div class="section-label">
+          من قائمتنا
+        </div>
+
+        <h2>
+          أطباقنا المميزة
+        </h2>
+      </div>
+
+      <p>
+        مجموعة من الأطباق التي تم اختيارها
+        لتكون جزءًا من تجربة مِذاق.
+      </p>
+
+    </div>
+
+
+    <div class="dish-grid">
+
+
+      <div class="dish">
+
+        <img
+          src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=900&q=85"
+          alt="طبق سلطة"
+        >
+
+        <div class="dish-info">
+
+          <h3>
+            سلطة مِذاق
+          </h3>
+
+          <p>
+            خضروات طازجة، جبن وصوص خاص
+          </p>
+
+          <div class="price">
+            42 ر.س
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="dish">
+
+        <img
+          src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=85"
+          alt="طبق رئيسي"
+        >
+
+        <div class="dish-info">
+
+          <h3>
+            ستيك مِذاق
+          </h3>
+
+          <p>
+            دجاج مشوي مع الأعشاب والبطاطس
+          </p>
+
+          <div class="price">
+            68 ر.س
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="dish">
+
+        <img
+          src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=85"
+          alt="بيتزا"
+        >
+
+        <div class="dish-info">
+
+          <h3>
+            بيتزا مِذاق
+          </h3>
+
+          <p>
+            عجينة طازجة، جبن ومكونات مختارة
+          </p>
+
+          <div class="price">
+            55 ر.س
+          </div>
+
+        </div>
+
+      </div>
+
+
+    </div>
+
+  </section>
+
+
+  <!-- RESERVATION -->
+
+  <section class="reservation">
+
+    <div>
+
+      <h2>
+        طاولتك تنتظرك.
+      </h2>
+
+      <p>
+        احجز موعدك واستمتع بتجربة مِذاق.
+      </p>
+
+    </div>
+
+    <a href="حجز مطعم.html">
+      احجز الآن
+    </a>
+
+  </section>
+
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="footer-top">
+
+      <div>
+
+        <div class="footer-logo">
+          مِذاق
+        </div>
+
+        <p>
+          نكهة تستحق التجربة.
+        </p>
+
+      </div>
+
+
+      <div class="footer-links">
+
+        <a href="مطعم.html">الرئيسية</a>
+        <a href="مطعم منيو2.html">القائمة</a>
+        <a href="عن المطعم.html">عن المطعم</a>
+        <a href="معرض المطعم.html">المعرض</a>
+        <a href="تواصل مطعم.html">تواصل معنا</a>
+
+         <a href="موقع المطعم.html">
+                    موقع المطعم
+                </a>
+
+
+      </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+      <span>
+        © 2026 مِذاق
+      </span>
+
+      <span>
+        جميع الحقوق محفوظة
+      </span>
+
+    </div>
+
+  </footer>
+
+
+</body>
+</html>
